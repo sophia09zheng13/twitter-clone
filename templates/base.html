@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>Twitter Clone</title>
+    </head>
+    <body>
+        <h1>Twitter Clone</h1>
+        <ul>
+                <li><a href="/">Home</a></li>
+                {% if is_logged_in %}
+                <li><a href="/logout">logout</a></li>
+                <li><a href="/create_message">create message</a></li>
+                {% else %}
+                <li><a href="/login">login</a></li>
+                <li><a href="/create_user">create user</a></li>
+                {% endif %}
+                
+        </ul>
+        {# this is a jinja comment, it will not be processed by jinja #} 
+        {% block content %}
+        {% endblock %} 
+    </body>
+</html>
