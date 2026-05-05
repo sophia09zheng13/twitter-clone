@@ -105,7 +105,15 @@ def do_login(request: Request, u: str = Form(...), p: str = Form(...)):
         response.set_cookie(key="username", value=user["username"])
         return response
 
-    return "Invalid username or password. Go back and try again."
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={
+            "error": "Invalid username or password.",
+            "is_logged_in": False,
+            "username": None
+        }
+)
 
 
 @app.get("/logout", response_class=HTMLResponse)
@@ -131,7 +139,6 @@ def create_user_page(request: Request):
         }
     )
 
-
 @app.post("/create_user")
 def do_create_user(
     request: Request,
@@ -140,8 +147,18 @@ def do_create_user(
     p2: str = Form(...),
     age: int = Form(...)
 ):
+    username = check_credentials(request)
+
     if p1 != p2:
-        return "Passwords do not match. Go back and try again."
+        return templates.TemplateResponse(
+            request=request,
+            name="create_user.html",
+            context={
+                "error": "Passwords do not match.",
+                "is_logged_in": username is not None,
+                "username": username
+            }
+        )
 
     con = sqlite3.connect("twitter_clone.db")
     cur = con.cursor()
@@ -154,12 +171,18 @@ def do_create_user(
         con.commit()
     except sqlite3.IntegrityError:
         con.close()
-        return "Username already exists. Go back and try another one."
+        return templates.TemplateResponse(
+            request=request,
+            name="create_user.html",
+            context={
+                "error": "Username already exists.",
+                "is_logged_in": username is not None,
+                "username": username
+            }
+        )
 
     con.close()
-
     return RedirectResponse(url="/login", status_code=303)
-
 
 @app.get("/create_message", response_class=HTMLResponse)
 def create_message_page(request: Request):
