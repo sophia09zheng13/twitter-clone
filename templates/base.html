@@ -1,22 +1,29 @@
+<!DOCTYPE html>
 <html>
-    <head>
-        <title>Twitter Clone</title>
-    </head>
-    <body>
-        <h1>Twitter Clone</h1>
-        <ul>
-                <li><a href="/">Home</a></li>
-                {% if is_logged_in %}
-                <li><a href="/logout">logout</a></li>
-                <li><a href="/create_message">create message</a></li>
-                {% else %}
-                <li><a href="/login">login</a></li>
-                <li><a href="/create_user">create user</a></li>
-                {% endif %}
-                
-        </ul>
-        {# this is a jinja comment, it will not be processed by jinja #} 
-        {% block content %}
-        {% endblock %} 
-    </body>
+<head>
+    <title>Twitter Clone</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>Twitter Clone</h1>
+
+    <nav>
+        <a href="/">Home</a>
+
+        {% if is_logged_in %}
+            <a href="/create_message">Create Message</a>
+            <a href="/logout">Logout</a>
+            <span>Logged in as {{ username }}</span>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/create_user">Create User</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+</body>
 </html>

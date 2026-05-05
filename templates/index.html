@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Main Page</h2>
-<p>username: {{username}}</p>
+<h2>Home</h2>
+<img src="/static/logo.png" alt="Site logo" width="200">
+{% for post in posts %}
+    <div>
+        <p>{{ post.text }}</p>
+        <p>Posted by {{ post.username }}, age {{ post.age }}</p>
+        <p>{{ post.timestamp }}</p>
+    </div>
+    <hr>
+{% endfor %}
+
 {% endblock %}
