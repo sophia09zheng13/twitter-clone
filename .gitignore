@@ -1,3 +1,41 @@
-__pycache__
-venv
-*.db 
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Database files
+*.db
+
+# Environment variables
+.env
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Testing
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Static generated files (optional)
+static/*.map

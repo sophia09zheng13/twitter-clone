@@ -1,3 +1,3 @@
 ## Homepage Screenshot
 
-![Homepage showing messages](screenshots/homepage.png)
+![Homepage showing messages](images/screenshots.png)
