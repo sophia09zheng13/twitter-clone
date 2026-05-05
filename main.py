@@ -125,7 +125,6 @@ def logout(request: Request):
 
     return response
 
-
 @app.get("/create_user", response_class=HTMLResponse)
 def create_user_page(request: Request):
     username = check_credentials(request)
