@@ -123,3 +123,22 @@ a {
 .message-actions button {
     height: 45px;
 }
+
+.post-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.post-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #1d4ed8;
+    flex-shrink: 0;
+}
+
+.post-content {
+    flex: 1;
+}

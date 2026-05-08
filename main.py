@@ -4,7 +4,7 @@ import re
 import html
 
 from fastapi import FastAPI, Request, Form
-from fastapi.responses import RedirectResponse, HTMLResponse
+from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
@@ -66,7 +66,8 @@ def home(request: Request):
             "timestamp": row["created_at"],
             "edited_at": row["edited_at"],
             "username": row["username"],
-            "age": row["age"]
+            "age": row["age"],
+            "image_url": f"https://robohash.org/{row['username']}.png?size=80x80"
         })
 
     return templates.TemplateResponse(
@@ -422,6 +423,44 @@ def do_change_password(
             "username": username
         }
     )
+#JSON FILES 
+@app.get("/messages.json")
+def messages_json():
+    con = sqlite3.connect("twitter_clone.db")
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
 
+    rows = cur.execute("""
+        SELECT
+            messages.id,
+            messages.sender_id,
+            messages.message,
+            messages.created_at,
+            messages.edited_at,
+            users.username,
+            users.age
+        FROM messages
+        JOIN users ON messages.sender_id = users.id
+        ORDER BY messages.created_at DESC, messages.id DESC
+        LIMIT 100
+    """).fetchall()
+
+    con.close()
+
+    messages = []
+
+    for row in rows:
+        messages.append({
+            "id": row["id"],
+            "sender_id": row["sender_id"],
+            "message": row["message"],
+            "created_at": row["created_at"],
+            "edited_at": row["edited_at"],
+            "username": row["username"],
+            "age": row["age"],
+            "image_url": f"https://robohash.org/{row['username']}.png?size=80x80"
+        })
+
+    return JSONResponse(content=messages)
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="127.0.0.1", port=8888, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8888, reload=True)
