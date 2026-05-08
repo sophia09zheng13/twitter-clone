@@ -14,7 +14,14 @@
         {% if is_logged_in %}
             <a href="/create_message">Create Message</a>
             <a href="/logout">Logout</a>
+            <a href="/change_password">Change Password</a>
+
+            <form action="/delete_account" method="post" style="display:inline;">
+                <button type="submit">Delete Account</button>
+            </form>
+
             <span>Logged in as {{ username }}</span>
+
         {% else %}
             <a href="/login">Login</a>
             <a href="/create_user">Create User</a>
@@ -25,5 +32,6 @@
 
     {% block content %}
     {% endblock %}
+
 </body>
 </html>

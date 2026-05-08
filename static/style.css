@@ -1,39 +1,125 @@
 body {
     font-family: Arial, sans-serif;
-    margin: 40px;
-    background-color: #f5f5f5;
+    background-color: #f4f7fb;
+    color: #222;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
 }
 
+/* Header */
+h1 {
+    background-color: #1d4ed8;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Page titles */
+h2 {
+    color: #1d4ed8;
+    margin-top: 20px;
+}
+
+/* Navigation */
 nav {
+    background-color: white;
+    padding: 12px;
+    border-radius: 10px;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 nav a {
-    display: inline-block;
-    margin-right: 10px;
-    padding: 8px 12px;
-    background-color: white;
-    color: black;
+    color: #1d4ed8;
     text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Forms */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* Inputs */
+input,
+textarea {
+    display: block;
+    width: 95%;
+    margin: 8px 0 16px 0;
+    padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
 }
 
-nav a:hover {
-    background-color: #eaeaea;
+/* Buttons */
+button {
+    background-color: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
-h1 {
-    color: #333;
+button:hover {
+    background-color: #1742b8;
 }
 
-h2 {
-    color: #555;
-}
-
-div {
+/* Message boxes */
+.message-box {
     background-color: white;
     padding: 12px;
-    margin-bottom: 12px;
-    border-radius: 8px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Error messages */
+p[style*="color:red"] {
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 6px;
+}
+/*link format */
+a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+/* edit and delete for messages */
+.message-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.message-actions form {
+    background: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.message-actions textarea {
+    width: 260px;
+    height: 38px;
+    margin: 0;
+    padding: 6px;
+}
+
+.message-actions button {
+    height: 45px;
 }

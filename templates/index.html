@@ -2,14 +2,30 @@
 
 {% block content %}
 <h2>Home</h2>
-<img src="/static/logo.png" alt="Site logo" width="200">
+
 {% for post in posts %}
-    <div>
-        <p>{{ post.text }}</p>
+    <div class="message-box">
+        <p>{{ post.text | safe }}</p>
         <p>Posted by {{ post.username }}, age {{ post.age }}</p>
         <p>{{ post.timestamp }}</p>
+
+        {% if post.edited_at %}
+            <p><em>Edited at {{ post.edited_at }}</em></p>
+        {% endif %}
+
+        {% if is_logged_in and user_id == post.sender_id %}
+            <div class="message-actions">
+                <form action="/edit_message/{{ post.id }}" method="post" class="inline-form">
+                    <textarea name="new_msg">{{ post.raw_text }}</textarea>
+                    <button type="submit">Edit</button>
+                </form>
+
+                <form action="/delete_message/{{ post.id }}" method="post" class="inline-form">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        {% endif %}
     </div>
-    <hr>
 {% endfor %}
 
 {% endblock %}

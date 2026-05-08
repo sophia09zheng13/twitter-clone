@@ -3,85 +3,113 @@
 Create a database for the Twitter project.
 '''
 
-# sqlite3 is built in python3, no need to pip install
 import sqlite3
-
-# process command line arguments
 import argparse
+import random
+
 parser = argparse.ArgumentParser(description='Create a database for the twitter project')
 parser.add_argument('--db_file', default='twitter_clone.db')
 args = parser.parse_args()
 
-# connect to the database
-con = sqlite3.connect(args.db_file)   # con, conn = connection; always exactly 1 of these variables per python project
-cur = con.cursor()                    # cur = cursor; for our purposes, exactly 1 of these per python file
+con = sqlite3.connect(args.db_file)
+cur = con.cursor()
 
-# create the users table
-sql = '''
+# create users table
+cur.execute('''
 CREATE TABLE users (
     id INTEGER PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
     age INTEGER
 );
-'''
-cur.execute(sql)     # cur.execute() actually runs the SQL code
-con.commit()         # "commit" means "save" in SQL terminology; not always required, but never wrong
-
-# insert some dummy data
-cur.execute("insert into users (username, password, age) values ('Trump', 'Trump', 78);")
-cur.execute('insert into users (username, password, age) values (\'Biden\', \'Biden\', 81);')
-cur.execute('''insert into users (username, password, age) values ('Evan', 'correct horse battery staple', 7);''')
-cur.execute('''insert into users (username, password, age) values ('Isaac', 'soccer', 4);''')
-cur.execute('''insert into users (username, password, age) values ('Aaron', 'guaguagua', 3);''')
-cur.execute('''insert into users (username, password, age) values ('Aurelia', '', 1);''')
-cur.execute('''insert into users (username, password, age) values ('Mike', '524euTjrWm6uK2C5iw8mC6aNgX1JI78o', 35);''')
-cur.execute('''insert into users (username, password) values ('Kristen', 'Possible-Rich-Absolute-Battle');''')
+''')
 con.commit()
 
-# create the messages table
-sql = '''
-create table messages (
-    id integer primary key,
-    sender_id integer not null,
-    message text not null,
-    created_at timestamp not null default current_timestamp
-    );
-'''
-cur.execute(sql)
+cur.execute(
+    "INSERT INTO users (username, password, age) VALUES (?, ?, ?)",
+    ("sophia", "12345", 18)
+)
+# create messages table
+cur.execute('''
+CREATE TABLE messages (
+    id INTEGER PRIMARY KEY,
+    sender_id INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    edited_at TIMESTAMP
+);
+''')
 con.commit()
 
-# insert some dummy data
-sql = '''
-insert into messages (sender_id,message,created_at) values
-    (1, 'I''m a baby', '2021-11-14 14:30:00'),
-    (2, 'I''m a baby', '2021-11-14 14:30:00'),
-    (3, 'I''m a baby', '2021-11-14 14:33:01'),
-    (4, 'I''m a baby', '2021-11-15 14:35:45');
-'''
-cur.execute(sql)
+# sample messages
+sample_messages = [
+    "Hello world!",
+    "I love building web apps.",
+    "SQL is the best!!",
+    "FastAPI is pretty cool.",
+    "Today was a good day.",
+    "I can't believe this works.",
+    'This message has a "double quote".',
+    'This message has both a single quote \' and a double quote ".',
+    "Check this out: https://google.com",
+    "Here is another link: https://github.com",
+    "<script>alert('hacked')</script>",
+    "Debugging is frustrating but useful.",
+    "Learning to code takes practice.",
+    "This is a random message.",
+    "I am testing my Twitter clone."
+]
+
+first_names = [
+    "Sophia", "Liam", "Emma", "Noah", "Olivia",
+    "Mason", "Ava", "Lucas", "Mia", "Ethan",
+    "Isabella", "James", "Charlotte", "Benjamin", "Amelia",
+    "Elijah", "Harper", "Daniel", "Evelyn", "Henry"
+]
+
+last_names = [
+    "Smith", "Johnson", "Brown", "Taylor", "Lee",
+    "Wilson", "Martin", "Clark", "Hall", "Young",
+    "Allen", "King", "Wright", "Scott", "Green"
+]
+
+used_usernames = set()
+
+# create 200 users
+while len(used_usernames) < 200:
+    first = random.choice(first_names)
+    last = random.choice(last_names)
+    number = random.randint(1, 9999)
+
+    username = f"{first}{last}{number}"
+
+    # avoid duplicates
+    if username in used_usernames:
+        continue
+
+    used_usernames.add(username)
+
+    password = f"password{number}"
+    age = random.randint(13, 90)
+
+    cur.execute(
+        "INSERT INTO users (username, password, age) VALUES (?, ?, ?)",
+        (username, password, age)
+    )
+
 con.commit()
 
-sql='''
-insert into messages (sender_id,message,created_at) values
-    (3, 'I''m actually a toddler', '2021-11-16 14:35:45');
-'''
-cur.execute(sql)
-con.commit()
+# create 200 messages per user = 40,000 messages
+for user_id in range(1, 201):
+    for j in range(200):
+        message = random.choice(sample_messages)
 
-sql='''
-insert into messages (sender_id,message,created_at) values
-    (6, 'Today in 1918, the Armistice that effectively ended WWI came into effect.', '2021-11-11 11:00:00');
-'''
-cur.execute(sql)
-con.commit()
+        cur.execute(
+            "INSERT INTO messages (sender_id, message) VALUES (?, ?)",
+            (user_id, message)
+        )
 
-sql='''
-insert into messages (sender_id,message) values
-    (6, 'I''m an adult'),
-    (6, 'SQL is the best!!'),
-    (7, 'I''m an adult'),
-    (7, 'WTF is SQL?!  I thought you liked the snake thing.');
-'''
-cur.execute(sql)
 con.commit()
+con.close()
+
+print("Created 200 users and 40,000 messages.")
