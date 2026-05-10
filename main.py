@@ -32,8 +32,15 @@ def check_credentials(request: Request):
 
 
 @app.get("/", response_class=HTMLResponse)
-def home(request: Request):
+def home(request: Request, page: int = 0):
+
     username = check_credentials(request)
+
+    if page < 0:
+        page = 0
+
+    limit = 50
+    offset = page * limit
 
     con = sqlite3.connect("twitter_clone.db")
     con.row_factory = sqlite3.Row
@@ -51,8 +58,8 @@ def home(request: Request):
     FROM messages
     JOIN users ON messages.sender_id = users.id
     ORDER BY messages.created_at DESC, messages.id DESC
-    LIMIT 100
-""").fetchall()
+    LIMIT ? OFFSET ? 
+""", (limit, offset)).fetchall()
 
     con.close()
 
@@ -77,7 +84,12 @@ def home(request: Request):
             "posts": posts,
             "is_logged_in": username is not None,
             "username": username,
-            "user_id": get_logged_in_user_id(request)
+            "user_id": get_logged_in_user_id(request),
+            "page": page,
+            "next_page": page + 1,
+            "previous_page": page - 1,
+            "has_previous": page > 0,
+            "has_next": len(posts) == limit
         }
     )
 

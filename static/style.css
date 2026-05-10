@@ -142,3 +142,22 @@ a {
 .post-content {
     flex: 1;
 }
+
+.pagination {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 0 10px;
+    padding: 8px 14px;
+    background-color: #1d4ed8;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.pagination span {
+    font-weight: bold;
+}

@@ -42,4 +42,16 @@
 
 {% endfor %}
 
+<div class="pagination">
+    {% if has_previous %}
+        <a href="/?page={{ previous_page }}">Previous</a>
+    {% endif %}
+
+    <span>Page {{ page + 1 }}</span>
+
+    {% if has_next %}
+        <a href="/?page={{ next_page }}">Next</a>
+    {% endif %}
+</div>
+
 {% endblock %}
